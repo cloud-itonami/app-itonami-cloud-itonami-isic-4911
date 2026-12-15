@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4911
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.clouditonamiisic4911.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4911")
+  (:iri-base "https://itonami.cloud/ns/cloud-itonami-isic-4911#")
+
+  (class :cloud-itonami-isic-4911/RailSafetyScope
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/scopeId)
+    (:required [:cloud-itonami-isic-4911/scopeId :cloud-itonami-isic-4911/operatorName :cloud-itonami-isic-4911/certificationLevel :cloud-itonami-isic-4911/issuedAt :cloud-itonami-isic-4911/active :cloud-itonami-isic-4911/releaseId])
+    (:invariant "A service operation may only be dispatched if it falls within an active RailSafetyScope held by the proposing operator.")
+    (:meaning "governance"))
+
+  (class :cloud-itonami-isic-4911/TrackInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/inspectionId)
+    (:required [:cloud-itonami-isic-4911/inspectionId :cloud-itonami-isic-4911/trackSegmentId :cloud-itonami-isic-4911/robotId :cloud-itonami-isic-4911/defectCount :cloud-itonami-isic-4911/severityScore :cloud-itonami-isic-4911/inspectedAt])
+    (:invariant "A MaintenanceRelease cannot be authorised unless a corresponding TrackInspectionRecord with inspectionPassed=true exists.")
+    (:meaning "safety"))
+
+  (class :cloud-itonami-isic-4911/PassengerBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/bookingId)
+    (:required [:cloud-itonami-isic-4911/bookingId :cloud-itonami-isic-4911/passengerRef :cloud-itonami-isic-4911/serviceCode :cloud-itonami-isic-4911/fareAmount :cloud-itonami-isic-4911/bookedAt :cloud-itonami-isic-4911/reconciled])
+    (:invariant "Any ServiceOperation with dispatch=true must have a RailSafetyGovernor decision recorded with signOffRequired satisfied.")
+    (:meaning "governance"))
+
+  (class :cloud-itonami-isic-4911/RailSafetyGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/governorId)
+    (:required [:cloud-itonami-isic-4911/governorId :cloud-itonami-isic-4911/governanceLevel :cloud-itonami-isic-4911/signOffRequired :cloud-itonami-isic-4911/lastReviewAt :cloud-itonami-isic-4911/active])
+    (:invariant "A PassengerBooking with reconciled=false must not exceed 30 days past bookedAt without escalation.")
+    (:meaning "financial"))
+
+  (class :cloud-itonami-isic-4911/MaintenanceRelease
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/releaseId)
+    (:required [:cloud-itonami-isic-4911/releaseId :cloud-itonami-isic-4911/assetId :cloud-itonami-isic-4911/maintenanceType :cloud-itonami-isic-4911/inspectionPassed :cloud-itonami-isic-4911/releasedAt :cloud-itonami-isic-4911/inspectionId])
+    (:invariant "All physical domain actions (inspection, maintenance) must be proposed by a robotics actor and gated by the RailSafetyGovernor before execut")
+    (:meaning "operations"))
+
+  (class :cloud-itonami-isic-4911/ServiceOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-isic-4911/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-isic-4911/operationId)
+    (:required [:cloud-itonami-isic-4911/operationId :cloud-itonami-isic-4911/serviceCode :cloud-itonami-isic-4911/proposedBy :cloud-itonami-isic-4911/dispatched :cloud-itonami-isic-4911/scheduledAt :cloud-itonami-isic-4911/scopeId :cloud-itonami-isic-4911/governorId :cloud-itonami-isic-4911/bookingId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An operation-coordination record proposing or scheduling a rail service, coordinated through the governor."))
+
+  (relation :cloud-itonami-isic-4911/scopeCoversService
+    (:from :cloud-itonami-isic-4911/RailSafetyScope)
+    (:to :cloud-itonami-isic-4911/ServiceOperation)
+    (:foreign-key :cloud-itonami-isic-4911/scopeId))
+
+  (relation :cloud-itonami-isic-4911/inspectionEnablesRelease
+    (:from :cloud-itonami-isic-4911/TrackInspectionRecord)
+    (:to :cloud-itonami-isic-4911/MaintenanceRelease)
+    (:foreign-key :cloud-itonami-isic-4911/inspectionId))
+
+  (relation :cloud-itonami-isic-4911/governorGatesOperation
+    (:from :cloud-itonami-isic-4911/RailSafetyGovernor)
+    (:to :cloud-itonami-isic-4911/ServiceOperation)
+    (:foreign-key :cloud-itonami-isic-4911/governorId))
+
+  (relation :cloud-itonami-isic-4911/bookingBelongsToService
+    (:from :cloud-itonami-isic-4911/PassengerBooking)
+    (:to :cloud-itonami-isic-4911/ServiceOperation)
+    (:foreign-key :cloud-itonami-isic-4911/bookingId))
+
+  (relation :cloud-itonami-isic-4911/releaseCoversAsset
+    (:from :cloud-itonami-isic-4911/MaintenanceRelease)
+    (:to :cloud-itonami-isic-4911/RailSafetyScope)
+    (:foreign-key :cloud-itonami-isic-4911/releaseId))
+
+  (action :cloud-itonami-isic-4911/certify-safety-scope
+    (:target :cloud-itonami-isic-4911/RailSafetyScope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue or renew a safety-management-system scope for a rail operator."))
+
+  (action :cloud-itonami-isic-4911/log-track-inspection
+    (:target :cloud-itonami-isic-4911/TrackInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a robotics-generated track inspection result."))
+
+  (action :cloud-itonami-isic-4911/reconcile-passenger-booking
+    (:target :cloud-itonami-isic-4911/PassengerBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a passenger booking as financially reconciled."))
+
+  (action :cloud-itonami-isic-4911/gate-service-dispatch
+    (:target :cloud-itonami-isic-4911/RailSafetyGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a governance decision to a proposed service dispatch requiring sign-off."))
+
+  (action :cloud-itonami-isic-4911/authorise-maintenance-release
+    (:target :cloud-itonami-isic-4911/MaintenanceRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Authorise a maintenance release after verifying inspection pass status."))
+
+  (action :cloud-itonami-isic-4911/propose-service-operation
+    (:target :cloud-itonami-isic-4911/ServiceOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new service operation proposal for governor review."))
+
+)
