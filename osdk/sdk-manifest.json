@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-491-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4911",
+  "ontologySha256": "08fee35cb2b3645a7cab18f2fb94130d408406b9a2885ed87ca23912884482dc",
+  "ontologyMetadataSha256": "afb6f94134a7102bf7b383b409170811a78d273e70254f088cbf16bbdbfee84c",
+  "sdkTreeSha256": "9b51b894341ee16ca41e9d537e9f49101cd8b40fbd8a4a349921f92a0444e4a5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "52dac7d21f4a38498ec5ce50286b49b01166cbd77ef4e28de04e2acb90e1176e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "092f6407c761ff97525ce2f6bf6aae82ae791e1e493ba1f080f06434e3469034"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "da4e7eabb7b4d52f61a5d14946f62a5fc2cf9e0490c7893bb0d1795d87bf1e53"
+    },
+    {
+      "path": "sdk/ontology/actions/authoriseMaintenanceRelease.ts",
+      "sha256": "96b94d51286147bd0012a3eb59163bdfbc65b00c9cb60d9e7a9de6ea408a99ab"
+    },
+    {
+      "path": "sdk/ontology/actions/certifySafetyScope.ts",
+      "sha256": "8fd64467756863aa139122185a8cb151ebfa9ffa30c30c6594dba2ffc47ae307"
+    },
+    {
+      "path": "sdk/ontology/actions/gateServiceDispatch.ts",
+      "sha256": "7432bbceff584eac6c6159c742a313d2ba260b35c676c34a3a0051c036c36d49"
+    },
+    {
+      "path": "sdk/ontology/actions/logTrackInspection.ts",
+      "sha256": "a52dfc269efa404703960c53953a6b98b3dd28172285b8ca1fddb6753b0d7b09"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeServiceOperation.ts",
+      "sha256": "737ee8c1487c2199baf922ce9107446e1edf8d3f4d8785f39ff9268eebf69c54"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcilePassengerBooking.ts",
+      "sha256": "fe0bcc22d2e5100e762f208d468fb951f064d088f81b64495219b3a0848ef610"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e03c8926c68ad4cf791405dfd1f10f8ba5c35fd79be05cecf32f8781cec1fc80"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8f3b8c2d0e5cfadc362a878535423aa31b4a0e8f482e47994668db8c9802ed20"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceRelease.ts",
+      "sha256": "636a917d0dfee4f0b0c853f9ae47cc4be42eac1a7ec64b3cc199430da89a563b"
+    },
+    {
+      "path": "sdk/ontology/objects/PassengerBooking.ts",
+      "sha256": "794b20b28936de3f065653544005859e7c0f9db8e1e98b6a031ac656c7029a59"
+    },
+    {
+      "path": "sdk/ontology/objects/RailSafetyGovernor.ts",
+      "sha256": "9f4220ffe266379adea1a24168ed003e2172413d2371784cdee80faac77e539d"
+    },
+    {
+      "path": "sdk/ontology/objects/RailSafetyScope.ts",
+      "sha256": "897070d19e65b2ea6d6cf4db7b4cb9c4423b629902406399ad2cb5616e2ebad8"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOperation.ts",
+      "sha256": "c0526f75d05c47ec41425b5fa69ea877f701987812fb17e05b250a6829f3bde6"
+    },
+    {
+      "path": "sdk/ontology/objects/TrackInspectionRecord.ts",
+      "sha256": "889a7a58822c0cb92d4575d10d756180bc850045da7f19114ec4020bdc3cd291"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
