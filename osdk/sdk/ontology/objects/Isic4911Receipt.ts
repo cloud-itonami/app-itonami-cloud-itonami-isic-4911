@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceRelease } from './MaintenanceRelease.js';
+import type { Isic4911SchemeEntry } from './Isic4911SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TrackInspectionRecord {
+export namespace Isic4911Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'robotId'
-    | 'severityScore'
-    | 'trackSegmentId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enabledReleases: MaintenanceRelease.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4911SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
+     *   display name: 'CreatedAt'
      */
-    readonly defectCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace TrackInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RootCid'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackSegmentId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly trackSegmentId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace TrackInspectionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TrackInspectionRecord, TrackInspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4911Receipt, Isic4911Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrackInspectionRecord.Props = keyof TrackInspectionRecord.Props,
-  > = $Osdk.Instance<TrackInspectionRecord, OPTIONS, K>;
+    K extends keyof Isic4911Receipt.Props = keyof Isic4911Receipt.Props,
+  > = $Osdk.Instance<Isic4911Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TrackInspectionRecord.Props = keyof TrackInspectionRecord.Props,
+    K extends keyof Isic4911Receipt.Props = keyof Isic4911Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TrackInspectionRecord extends $ObjectTypeDefinition {
+export interface Isic4911Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TrackInspectionRecord';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isic4911Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TrackInspectionRecord.ObjectSet;
-    props: TrackInspectionRecord.Props;
-    linksType: TrackInspectionRecord.Links;
-    strictProps: TrackInspectionRecord.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'TrackInspectionRecord';
-    description: 'A robotics-generated inspection record for track segments, capturing condition findings and maintenance recommendations.';
-    displayName: 'Track Inspection Record';
+    objectSet: Isic4911Receipt.ObjectSet;
+    props: Isic4911Receipt.Props;
+    linksType: Isic4911Receipt.Links;
+    strictProps: Isic4911Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4911Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4911.';
+    displayName: 'ISIC-4911 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface TrackInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enabledReleases: $ObjectMetadata.Link<MaintenanceRelease, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4911SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface TrackInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'ReceiptId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RootCid'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackSegmentId'
+       *   display name: 'SchemeEntryId'
        */
-      trackSegmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface TrackInspectionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TrackInspectionRecord';
+    rid: 'ri.Isic4911Receipt';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TrackInspectionRecord = {
+export const Isic4911Receipt = {
   type: 'object',
-  apiName: 'TrackInspectionRecord',
+  apiName: 'Isic4911Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TrackInspectionRecord',
+    rid: 'ri.Isic4911Receipt',
   },
-} satisfies TrackInspectionRecord & { internalDoNotUseMetadata: { rid: string } } as TrackInspectionRecord;
+} satisfies Isic4911Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4911Receipt;
