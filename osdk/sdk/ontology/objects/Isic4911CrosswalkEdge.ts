@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RailSafetyScope } from './RailSafetyScope.js';
-import type { RailSafetyGovernor } from './RailSafetyGovernor.js';
-import type { PassengerBooking } from './PassengerBooking.js';
+import type { Isic4911ConceptNode } from './Isic4911ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceOperation {
+export namespace Isic4911CrosswalkEdge {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatched'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'operationId'
-    | 'proposedBy'
-    | 'scheduledAt'
-    | 'scopeId'
-    | 'serviceCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringScope: $SingleLinkAccessor<RailSafetyScope>;
-    readonly governingGovernor: $SingleLinkAccessor<RailSafetyGovernor>;
-    readonly service: $SingleLinkAccessor<PassengerBooking>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4911ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +58,9 @@ export namespace ServiceOperation {
     /**
      *   property status: active
      *
-     *   display name: 'Dispatched'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatched: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,39 +82,33 @@ export namespace ServiceOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly scopeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServiceCode'
-     */
-    readonly serviceCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +124,35 @@ export namespace ServiceOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceOperation, ServiceOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4911CrosswalkEdge, Isic4911CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceOperation.Props = keyof ServiceOperation.Props,
-  > = $Osdk.Instance<ServiceOperation, OPTIONS, K>;
+    K extends keyof Isic4911CrosswalkEdge.Props = keyof Isic4911CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4911CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceOperation.Props = keyof ServiceOperation.Props,
+    K extends keyof Isic4911CrosswalkEdge.Props = keyof Isic4911CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceOperation extends $ObjectTypeDefinition {
+export interface Isic4911CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic4911CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceOperation.ObjectSet;
-    props: ServiceOperation.Props;
-    linksType: ServiceOperation.Links;
-    strictProps: ServiceOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'ServiceOperation';
-    description: 'An operation-coordination record proposing or scheduling a rail service, coordinated through the governor.';
-    displayName: 'Service Operation';
+    objectSet: Isic4911CrosswalkEdge.ObjectSet;
+    props: Isic4911CrosswalkEdge.Props;
+    linksType: Isic4911CrosswalkEdge.Links;
+    strictProps: Isic4911CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4911CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4911 concepts to external registries.';
+    displayName: 'ISIC-4911 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,26 +160,30 @@ export interface ServiceOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringScope: $ObjectMetadata.Link<RailSafetyScope, false>;
-      governingGovernor: $ObjectMetadata.Link<RailSafetyGovernor, false>;
-      service: $ObjectMetadata.Link<PassengerBooking, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4911ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +193,9 @@ export interface ServiceOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Dispatched'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +217,33 @@ export interface ServiceOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledAt'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeId'
+       *   display name: 'TargetSchemeCode'
        */
-      scopeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServiceCode'
-       */
-      serviceCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +257,21 @@ export interface ServiceOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceOperation';
+    rid: 'ri.Isic4911CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceOperation = {
+export const Isic4911CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceOperation',
+  apiName: 'Isic4911CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceOperation',
+    rid: 'ri.Isic4911CrosswalkEdge',
   },
-} satisfies ServiceOperation & { internalDoNotUseMetadata: { rid: string } } as ServiceOperation;
+} satisfies Isic4911CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4911CrosswalkEdge;
